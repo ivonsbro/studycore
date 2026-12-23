@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="../IMAGES/logo.png">
+
+    <link rel="stylesheet"
+        href="../CSS/admin-dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <title>StudyCore | Admin Dashboard</title>
+
+</head>
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+
+        <img src="../IMAGES/logo.png">
+
+        <div>
+            <h2>StudyCore</h2>
+            <span>Admin Panel</span>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <button class="nav-item active"
+            data-section="overview">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Overview
+
+        </button>
+
+
+        <button class="nav-item"
+            data-section="students">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            Students
+
+        </button>
+
+
+        <button class="nav-item"
+            data-section="staff">
+
+            <i class="fa-solid fa-users"></i>
+
+            Staff
+
+        </button>
+
+
+        <button class="nav-item"
+            data-section="settings">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+        </button>
+
+    </nav>
+
+
+    <button class="logout-btn" id="logoutBtn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1 id="pageTitle">
+                Dashboard Overview
+            </h1>
+
+            <p>
+                Manage your StudyCore system
+            </p>
+
+        </div>
+
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+
+                <strong>Administrator</strong>
+
+                <span>Admin</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================
+         OVERVIEW
+    ================================= -->
+
+    <section id="overview"
+        class="dashboard-section active">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Overview</h2>
+                <p>System statistics and information</p>
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <div>
+
+                    <span>Total Students</span>
+
+                    <h3 id="totalStudents">0</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+
+                    <span>Total Staff</span>
+
+                    <h3 id="totalStaff">0</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+
+                    <span>Student Attendance</span>
+
+                    <h3 id="totalAttendance">0%</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <div>
+
+                    <span>Total Courses</span>
+
+                    <h3 id="totalCourses">0</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <div>
+
+                    <span>Total Departments</span>
+
+                    <h3 id="totalDepartments">0</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT STUDENTS -->
+
+        <div class="content-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>Recent Students</h3>
+
+                    <p>Recently added students</p>
+
+                </div>
+
+                <button
+                    class="small-btn"
+                    onclick="showSection('students')">
+
+                    View All
+
+                </button>
+
+            </div>
+
+            <div id="recentStudents"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         STUDENTS
+    ================================= -->
+
+    <section id="students"
+        class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Student Management</h2>
+                <p>Add, view, edit and remove students</p>
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="openStudentModal()">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Student
+
+            </button>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="search-row">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student...">
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Photo</th>
+
+                            <th>Name</th>
+
+                            <th>Age</th>
+
+                            <th>Gender</th>
+
+                            <th>Department</th>
+
+                            <th>Phone</th>
+
+                            <th>Blood Group</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         STAFF
+    ================================= -->
+
+    <section id="staff"
+        class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Staff Management</h2>
+
+                <p>
+                    Manage staff and their login credentials
+                </p>
+
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="openStaffModal()">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Staff
+
+            </button>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Photo</th>
+
+                            <th>Name</th>
+
+                            <th>Age</th>
+
+                            <th>Gender</th>
+
+                            <th>Department</th>
+
+                            <th>Phone</th>
+
+                            <th>Username</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="staffTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         SETTINGS
+    ================================= -->
+
+    <section id="settings"
+        class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Settings</h2>
+
+                <p>StudyCore system settings</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card settings-card">
+
+            <h3>Administrator Account</h3>
+
+            <p>
+                Default administrator account is currently active.
+            </p>
+
+            <div class="settings-info">
+
+                <span>Username</span>
+
+                <strong>admin</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =================================
+     STUDENT MODAL
+================================= -->
+
+<div class="modal" id="studentModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2 id="studentModalTitle">
+                Add Student
+            </h2>
+
+            <button onclick="closeStudentModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group full">
+
+                    <label>Student Photo</label>
+
+                    <input
+                        type="file"
+                        id="studentPhoto"
+                        accept="image/*">
+
+                    <input
+                        type="hidden"
+                        id="studentPhotoData">
+
+                    <div class="image-preview-box">
+                        <img id="studentPhotoPreview"
+                             class="upload-preview"
+                             src=""
+                             alt="Student photo preview"
+                             hidden>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        id="studentAge"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Gender</label>
+
+                    <select id="studentGender">
+
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="studentDob">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Father Name</label>
+
+                    <input
+                        type="text"
+                        id="studentFather">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Mother Name</label>
+
+                    <input
+                        type="text"
+                        id="studentMother">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Blood Group</label>
+
+                    <select id="studentBlood">
+
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Department</label>
+
+                    <select id="studentDepartment">
+
+                        <option>Computer Science</option>
+                        <option>Commerce</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>English</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="studentAddress"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeStudentModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Student
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================
+     STAFF MODAL
+================================= -->
+
+<div class="modal" id="staffModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2 id="staffModalTitle">
+                Add Staff
+            </h2>
+
+            <button onclick="closeStaffModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="staffForm">
+
+            <input type="hidden" id="staffId">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group full">
+
+                    <label>Staff Photo</label>
+
+                    <input
+                        type="file"
+                        id="staffPhoto"
+                        accept="image/*">
+
+                    <input
+                        type="hidden"
+                        id="staffPhotoData">
+
+                    <div class="image-preview-box">
+                        <img id="staffPhotoPreview"
+                             class="upload-preview"
+                             src=""
+                             alt="Staff photo preview"
+                             hidden>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Staff Name</label>
+
+                    <input
+                        type="text"
+                        id="staffName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        id="staffAge"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Gender</label>
+
+                    <select id="staffGender">
+
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Department</label>
+
+                    <select id="staffDepartment">
+
+                        <option>Computer Science</option>
+                        <option>Commerce</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>English</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Blood Group</label>
+
+                    <select id="staffBlood">
+
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="staffPhone">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        id="staffUsername"
+                        required>
+
+                    <small>
+                        Staff will use this username to login.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="staffPassword"
+                        required>
+
+                    <small>
+                        Staff will use this password to login.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="staffAddress"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeStaffModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Staff
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../JS/admin-dashboard.js"></script>
+
+</body>
+
+</html>

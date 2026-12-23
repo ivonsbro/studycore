@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- favicon -->
+    <link rel="icon" href="../IMAGES/logo.png">
+
+    <!-- Own CSS -->
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>StudyCore</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-img">
+                <img src="../IMAGES/logo.png" alt="">
+            </div>
+            <div class="logo-cont">
+                <h1>StudyCore</h1>
+                <p>Student Management System</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a onclick="scrollToSection('feature-box')">Features</a>
+            <a onclick="scrollToSection('about-box')">About</a>
+            <a onclick="scrollToSection('why-box')">Why we ?</a>
+        </div>
+
+        <div class="get-btn">
+            <a href="login.html">
+                Get Started
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Head contents -->
+    <div class="head-sec">
+        <div class="head-cont">
+            <div class="head-text">
+                <h1>
+                    Manage Student <br>
+                    Records Smarter <br>
+                    with <span>StudyCore</span>
+                </h1>
+                <p>
+                    StudyCore is a simple and organized student
+                    management system designed to store, manage,
+                    update, and maintain student academic
+                    information efficiently.
+                </p>
+            </div>
+            <div class="head-btns">
+                <a class="" href="login.html">
+                    Admin
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="login.html">
+                    Staff
+                    <i class="fa-solid fa-users"></i>
+                </a>
+            </div>
+            <div class="head-features">
+                <div class="features">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Easy to Use</span>
+                </div>
+                <div class="features">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Organized</span>
+                </div>
+                <div class="features">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Secure & Reliable</span>
+                </div>
+            </div>
+        </div>
+        <div class="head-img">
+            <img src="../IMAGES/headerimg.png" alt="">
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="feature-sec" id="feature-box">
+        <div class="fea-head">
+            <span>OUR FEATURES</span>
+            <h2>
+                Everything You Need to<br>
+                Manage Student Records
+            </h2>
+            <p>
+                StudyCore helps you manage student information in one centralized system.<br>
+                You can easily add, view, update, and delete student details with just a few clicks.
+            </p>
+        </div>
+        <div class="fea-cards">
+            <div class="feature-card add-card">
+                <div class="feature-icon add-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h3>Add Students</h3>
+                <p>
+                    Easily add new student<br>
+                    records with personal and<br>
+                    academic information.
+                </p>
+                <a href="#">
+                    Learn more
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="feature-card view-card">
+                <div class="feature-icon view-icon">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h3>View Students</h3>
+                <p>
+                    Access and view all<br>
+                    student records in one<br>
+                    organized dashboard.
+                </p>
+                <a href="#">
+                    Learn more
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="feature-card update-card">
+                <div class="feature-icon update-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <h3>Update Records</h3>
+                <p>
+                    Modify student or academic<br>
+                    information whenever<br>
+                    changes are needed.
+                </p>
+                <a href="#">
+                    Learn more
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="feature-card delete-card">
+                <div class="feature-icon delete-icon">
+                    <i class="fa-solid fa-trash"></i>
+                </div>
+                <h3>Delete Records</h3>
+                <p>
+                    Remove outdated or<br>
+                    unnecessary student<br>
+                    records from the system.
+                </p>
+                <a href="#">
+                    Learn more
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About section  -->
+    <div class="about" id="about-box">
+        <div class="about-cont">
+            <span>ABOUT STUDYCORE</span>
+            <h2>
+                Built to Make Student Management Easy
+            </h2>
+            <p>
+                StudyCore is a student management system that helps educational
+                institutions manage student data efficiently. It is designed to
+                reduce manual work, avoid errors, and improve the overall
+                organization of student records.
+            </p>
+            <div class="about-btn">
+                <a href="login.html">
+                    Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="about-img">
+            <img src="../IMAGES/about us.png" alt="">
+        </div>
+    </div>
+
+    <!-- Why StudyCore  -->
+    <div class="why" id="why-box">
+        <div class="why-img">
+            <img src="../IMAGES/why.png" alt="">
+        </div>
+        <div class="why-cont">
+            <span>WHY STUDYCORE?</span>
+            <h2>
+                Simple. Organized.<br>
+                Efficient.
+            </h2>
+            <p>
+                Managing student records manually can be difficult
+                and time-consuming. StudyCore provides a centralized
+                digital solution that makes student information easier
+                to organize, update, and maintain.
+            </p>
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i>Centralized information</li>
+                <li><i class="fa-solid fa-circle-check"></i>Reduced manual work</li>
+                <li><i class="fa-solid fa-circle-check"></i>Faster updates</li>
+                <li><i class="fa-solid fa-circle-check"></i>Accurate & error-free records</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CTA Section  -->
+    <div class="cta">
+        <div class="cta-box">
+            <div class="cta-logo">
+                <img src="../IMAGES/logo.png" alt="">
+            </div>
+            <div class="cta-cont">
+                <h2>Ready to Simplify Student Management?</h2>
+                <p>
+                    Join StudyCore today and experience a smarter<br>
+                    way to manage student records.
+                </p>
+            </div>
+            <div class="cta-btn">
+                <a href="login.html">
+                    Get Started Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer  -->
+    <div class="footer">
+        <div class="footer-about">
+            <div class="footer-logo">
+                <div class="footer-img">
+                    <img src="../IMAGES/logo.png" alt="">
+                </div>
+
+                <div>
+                    <h2>Study<span>Core</span></h2>
+                    <p>Student Management System</p>
+                </div>
+            </div>
+            <p class="footer-description">
+                StudyCore provides a simple way to
+                manage student records. CRUD operations
+                make record management faster and easier.
+            </p>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <span>info@studycore.com</span>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <span>+91 98765 43210</span>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <span>MTM, Tamil Nadu, India</span>
+            </div>
+        </div>
+        <div class="footer-follow">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- copyright -->
+    <div class="copyright">
+        <p >
+            © 2026 StudyCore. All rights reserved.
+        </p>
+    </div>
+
+    <!-- back to top button  -->
+
+    <button id="backToTop" onclick="scrollToTop()">▲</button>
+
+    <!-- own JS -->
+    <script src="../JS/script.js"></script>
+</body>
+
+</html>

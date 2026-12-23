@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="../IMAGES/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS/login.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+
+    <title>StudyCore | Login</title>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT -->
+
+    <div class="left-section">
+
+        <div class="brand">
+
+            <div class="logo-icon">
+                <img src="../IMAGES/logo.png" alt="StudyCore">
+            </div>
+
+            <h1>StudyCore</h1>
+
+            <p>Student Management System</p>
+
+        </div>
+
+        <div class="img-box">
+            <img src="../IMAGES/Register.png" alt="StudyCore">
+        </div>
+
+    </div>
+
+
+    <div class="divider"></div>
+
+
+    <!-- RIGHT -->
+
+    <div class="right-section">
+
+        <form class="login-box" id="loginForm">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to your StudyCore account
+            </p>
+
+
+            <!-- ROLE -->
+
+            <div class="role-section">
+
+                <label class="role-label">
+                    Login As
+                </label>
+
+                <div class="role-options">
+
+                    <label class="role-card active">
+
+                        <input
+                            type="radio"
+                            name="role"
+                            value="admin"
+                            checked>
+
+                        <div class="role-content">
+
+                            <div class="role-icon">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+
+                            <div>
+                                <strong>Admin</strong>
+                                <span>Administrator</span>
+                            </div>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="role-card">
+
+                        <input
+                            type="radio"
+                            name="role"
+                            value="staff">
+
+                        <div class="role-content">
+
+                            <div class="role-icon">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+
+                            <div>
+                                <strong>Staff</strong>
+                                <span>Staff Member</span>
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- USERNAME -->
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        placeholder="Enter username"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter password"
+                        required>
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="password-toggle">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button class="login-btn" type="submit">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+
+            <p
+                id="loginError"
+                class="login-error">
+            </p>
+
+
+            <div class="login-info">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Select Admin or Staff and enter your credentials.
+                </span>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../JS/auth.js"></script>
+
+</body>
+
+</html>

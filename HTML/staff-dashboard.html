@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="../IMAGES/logo.png">
+
+    <link rel="stylesheet"
+        href="../CSS/staff-dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <title>StudyCore | Staff Dashboard</title>
+
+</head>
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+
+        <img src="../IMAGES/logo.png">
+
+        <div>
+
+            <h2>StudyCore</h2>
+
+            <span>Staff Panel</span>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <button
+            class="nav-item active"
+            data-section="overview">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Overview
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-section="students">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            Students
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-section="profile">
+
+            <i class="fa-solid fa-user"></i>
+
+            My Profile
+
+        </button>
+
+    </nav>
+
+
+    <button
+        class="logout-btn"
+        id="logoutBtn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+</aside>
+
+
+
+<!-- MAIN -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <h1 id="pageTitle">
+                Staff Dashboard
+            </h1>
+
+            <p id="departmentText">
+                Department
+            </p>
+
+        </div>
+
+
+        <div class="staff-profile">
+
+            <div class="staff-avatar">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="staffNameHeader">
+                    Staff
+                </strong>
+
+                <span id="staffDepartmentHeader">
+                    Department
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================
+         OVERVIEW
+    ================================= -->
+
+    <section
+        id="overview"
+        class="dashboard-section active">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Department Overview</h2>
+
+                <p>
+                    Information for your department
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Department Students</span>
+
+                    <h3 id="totalStudents">
+                        0
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Attendance</span>
+
+                    <h3>
+                        85%
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-building"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Department</span>
+
+                    <h3
+                        id="departmentShort">
+                        -
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Department Information
+                    </h3>
+
+                    <p>
+                        You can only manage students
+                        belonging to your department.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="department-box">
+
+                <i class="fa-solid fa-building"></i>
+
+                <div>
+
+                    <span>Your Department</span>
+
+                    <strong id="departmentDisplay">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         STUDENTS
+    ================================= -->
+
+    <section
+        id="students"
+        class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Students</h2>
+
+                <p id="studentDepartmentLabel">
+                    Department Students
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="search-row">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student...">
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Photo</th>
+
+                            <th>Name</th>
+
+                            <th>Age</th>
+
+                            <th>Gender</th>
+
+                            <th>Father Name</th>
+
+                            <th>Phone</th>
+
+                            <th>Blood</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         PROFILE
+    ================================= -->
+
+    <section
+        id="profile"
+        class="dashboard-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>My Profile</h2>
+
+                <p>
+                    Your staff account information
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card profile-card">
+
+            <div class="profile-header">
+
+                <div class="large-avatar">
+
+                    <img id="profilePhoto" src="../IMAGES/logo.png" alt="Staff profile photo">
+
+                </div>
+
+                <div>
+
+                    <h2 id="profileName">
+                        Staff
+                    </h2>
+
+                    <p id="profileDepartment">
+                        Department
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-details">
+
+                <div>
+
+                    <span>Username</span>
+
+                    <strong id="profileUsername">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Department</span>
+
+                    <strong id="profileDepartment2">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Phone</span>
+
+                    <strong id="profilePhone">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Gender</span>
+
+                    <strong id="profileGender">
+                        -
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>Address</span>
+
+                    <strong id="profileAddress">-</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =================================
+     STUDENT EDIT MODAL
+================================= -->
+
+<div class="modal" id="studentModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Edit Student
+            </h2>
+
+            <button
+                onclick="closeStudentModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form id="studentForm">
+
+            <input
+                type="hidden"
+                id="studentId">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group full">
+
+                    <label>Student Photo</label>
+
+                    <input
+                        type="file"
+                        id="studentPhoto"
+                        accept="image/*">
+
+                    <input
+                        type="hidden"
+                        id="studentPhotoData">
+
+                    <div class="image-preview-box">
+                        <img id="studentPhotoPreview"
+                             class="upload-preview"
+                             src=""
+                             alt="Student photo preview"
+                             hidden>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        id="studentAge"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Gender</label>
+
+                    <select id="studentGender">
+
+                        <option>Male</option>
+
+                        <option>Female</option>
+
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="studentDob">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Father Name</label>
+
+                    <input
+                        type="text"
+                        id="studentFather">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Mother Name</label>
+
+                    <input
+                        type="text"
+                        id="studentMother">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone</label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Blood Group</label>
+
+                    <select id="studentBlood">
+
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="studentAddress"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeStudentModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Update Student
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../JS/staff-dashboard.js"></script>
+
+</body>
+
+</html>
